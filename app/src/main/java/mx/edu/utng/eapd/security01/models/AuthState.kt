@@ -1,6 +1,11 @@
+// AuthState.kt
 package mx.edu.utng.eapd.security01.models
 
-sealed class AuthState{
+/**
+ * Representa los diferentes estados de autenticación
+ * Esto es un patrón Sealed Class - muy útil para manejar estados
+ */
+sealed class AuthState {
     object Idle : AuthState() // Estado inicial, sin acción
     object Loading : AuthState() // Procesando autenticación
     data class Success(val user: User) : AuthState() // Login exitoso

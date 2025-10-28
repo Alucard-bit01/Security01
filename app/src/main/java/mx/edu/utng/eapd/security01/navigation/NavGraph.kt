@@ -1,14 +1,24 @@
+// NavGraph.kt
 package mx.edu.utng.eapd.security01.navigation
 
 import androidx.compose.runtime.Composable
-import androidx.core.splashscreen.SplashScreen
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import mx.edu.utng.eapd.security01.ui.screens.H
+import mx.edu.utng.eapd.security01.ui.screens.HomeScreen
 import mx.edu.utng.eapd.security01.ui.screens.LoginScreen
 import mx.edu.utng.eapd.security01.ui.screens.SplashScreen
 
+/**
+ * Rutas de navegación de la aplicación
+ *
+ * Explicación:
+ * Las rutas son como las direcciones de diferentes páginas web.
+ * Cada pantalla tiene su propia "dirección" única.
+ *
+ * sealed class es perfecta porque nos asegura que solo existan
+ * las rutas que definimos aquí, nada más.
+ */
 sealed class Screen(val route: String) {
     object Splash : Screen("splash")
     object Login : Screen("login")

@@ -1,28 +1,51 @@
+// AuthViewModel.kt
 package mx.edu.utng.eapd.security01.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mx.edu.utng.eapd.security01.models.AuthState
 import mx.edu.utng.eapd.security01.models.User
 import mx.edu.utng.eapd.security01.repository.AuthRepository
 
+/**
+ * ViewModel para gestionar la autenticación
+ *
+ * ANALOGÍA DEL VIEWMODEL:
+ * Imaginen que están en un restaurante. Ustedes (Activity) no van
+ * a la cocina a preparar su comida. Le dicen al mesero (ViewModel)
+ * qué quieren, y el mesero se comunica con la cocina (Repository).
+ *
+ * El ViewModel sobrevive a cambios de configuración (rotación de pantalla)
+ * mientras que las Activities se destruyen y recrean.
+ */
 class AuthViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = AuthRepository(application)
 
-    // LiveData para observar cambios en el estado de autenticación
+    // Usamos StateFlow
     private val _authState = MutableStateFlow<AuthState>(AuthState.Idle)
-    val authState: StateFlow<AuthState> = _authState
+    val authState: StateFlow<AuthState> = _authState.asStateFlow()
 
-    // LiveData para el usuario actual
     private val _currentUser = MutableStateFlow<User?>(null)
-    val currentUser: StateFlow<User?> = _currentUser
+    val currentUser: StateFlow<User?> = _currentUser.asStateFlow()
+
+    /*
+    private val repository = AuthRepository(application)
+
+    LiveData para observar cambios en el estado de autenticación
+    private val _authState = MutableLiveData<AuthState>(AuthState.Idle)
+    val authState: LiveData<AuthState> = _authState
+
+     LiveData para el usuario actual
+     private val _currentUser = MutableLiveData<User?>()
+    val currentUser: LiveData<User?> = _currentUser
+    */
+
 
     /**
      * Inicializamos el ViewModel verificando si hay sesión activa

@@ -1,4 +1,5 @@
-package mx.edu.utng.eapd.security01.ui.components
+// HomeScreen.kt
+package mx.edu.utng.eapd.security01.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -6,6 +7,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.ExitToApp
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Security
@@ -15,13 +17,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import mx.edu.utng.eapd.security01.models.AuthState
 import mx.edu.utng.eapd.security01.models.User
 import mx.edu.utng.eapd.security01.viewmodel.AuthViewModel
-
-
 
 /**
  * Pantalla principal después del login
@@ -93,7 +94,7 @@ fun HomeScreen(
                     // Botón de logout en la barra superior
                     IconButton(onClick = { showLogoutDialog = true }) {
                         Icon(
-                            imageVector = Icons.Default.ExitToApp,
+                            imageVector = Icons.AutoMirrored.Filled.ExitToApp,
                             contentDescription = "Cerrar sesión",
                             tint = MaterialTheme.colorScheme.onPrimary
                         )
@@ -143,7 +144,7 @@ fun HomeScreen(
                     )
                 ) {
                     Icon(
-                        imageVector = Icons.Default.ExitToApp,
+                        imageVector = Icons.AutoMirrored.Filled.ExitToApp,
                         contentDescription = null,
                         modifier = Modifier.size(24.dp)
                     )
@@ -164,7 +165,7 @@ fun HomeScreen(
                 onDismissRequest = { showLogoutDialog = false },
                 icon = {
                     Icon(
-                        imageVector = Icons.Default.ExitToApp,
+                        imageVector = Icons.AutoMirrored.Filled.ExitToApp,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary
                     )

@@ -2,7 +2,6 @@ package mx.edu.utng.eapd.security01
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,7 +16,20 @@ import mx.edu.utng.eapd.security01.navigation.Screen
 import mx.edu.utng.eapd.security01.ui.theme.Security01Theme
 import mx.edu.utng.eapd.security01.viewmodel.AuthViewModel
 
+/**
+ * Activity Principal de la aplicación
+ *
+ * Explicación:
+ * En Compose, la Activity es MUCHO más simple que en Views tradicionales.
+ * Solo hace dos cosas principales:
+ * 1. Configura el tema
+ * 2. Inicia el grafo de navegación
+ *
+ * Todo lo demás (UI, lógica) está en Composables separados.
+ * Esto hace el código más limpio y modular.
+ */
 class MainActivity : ComponentActivity() {
+
     // ViewModel compartido en toda la app
     private val authViewModel: AuthViewModel by viewModels()
 
@@ -62,4 +74,3 @@ fun SecurityApp() {
         startDestination = Screen.Splash.route
     )
 }
-

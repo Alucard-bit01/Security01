@@ -1,12 +1,24 @@
+// SecureStorage.kt
 package mx.edu.utng.eapd.security01.security
 
 import android.content.Context
 import android.content.SharedPreferences
-import androidx.security.crypto.EncryptedSharedPreferences
+import androidx.security.crypto.EncryptedSharedPreferences.*
 import androidx.security.crypto.MasterKey
+import androidx.security.crypto.MasterKey.Builder
 import mx.edu.utng.eapd.security01.models.User
 
-
+/**
+ * Clase para almacenar datos sensibles de forma ENCRIPTADA
+ *
+ * ANALOGÍA PARA ESTUDIANTES:
+ * Imaginen que tienen un diario personal. SharedPreferences normal
+ * es como escribir en el diario en lenguaje normal - cualquiera que
+ * lo encuentre puede leerlo.
+ *
+ * EncryptedSharedPreferences es como escribir en código secreto
+ * que solo ustedes pueden descifrar.
+ */
 class SecureStorage(context: Context) {
 
     companion object {
@@ -22,21 +34,22 @@ class SecureStorage(context: Context) {
         private const val SESSION_TIMEOUT = 24 * 60 * 60 * 1000L // milisegundos
     }
 
-    // Creamos la &quot;llave maestra&quot; para encriptar
-    private val masterKey = MasterKey.Builder(context)
+    // Creamos la "llave maestra" para encriptar
 
+    private val masterKey = Builder(context)
         .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
         .build()
 
+
+
     // Creamos las preferencias encriptadas
-    private val sharedPreferences: SharedPreferences =
-        EncryptedSharedPreferences.create(
-            context,
-            PREFS_NAME,
-            masterKey,
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-        )
+     private val sharedPreferences: SharedPreferences = create(
+        context,
+        PREFS_NAME,
+        masterKey,
+        PrefKeyEncryptionScheme.AES256_SIV,
+        PrefValueEncryptionScheme.AES256_GCM
+    )
 
     /**
      * Guarda la sesión completa del usuario
@@ -51,7 +64,6 @@ class SecureStorage(context: Context) {
             putBoolean(KEY_IS_LOGGED_IN, true)
             putLong(KEY_SESSION_TIMESTAMP, System.currentTimeMillis())
             apply() // Guardamos de forma asíncrona
-
         }
     }
 
@@ -78,12 +90,11 @@ class SecureStorage(context: Context) {
         }
 
         val token = sharedPreferences.getString(KEY_TOKEN, null)
-
         val id = sharedPreferences.getString(KEY_USER_ID, null)
         val email = sharedPreferences.getString(KEY_USER_EMAIL, null)
         val name = sharedPreferences.getString(KEY_USER_NAME, null)
 
-// Si todos los datos existen, creamos el objeto User
+        // Si todos los datos existen, creamos el objeto User
         return if (token != null && id != null && email != null && name != null) {
             User(id, email, name, token)
         } else {
@@ -95,8 +106,7 @@ class SecureStorage(context: Context) {
      * Verifica si el usuario tiene sesión activa
      */
     fun isLoggedIn(): Boolean {
-        return sharedPreferences.getBoolean(KEY_IS_LOGGED_IN, false) &&
-                isSessionValid()
+        return sharedPreferences.getBoolean(KEY_IS_LOGGED_IN, false) && isSessionValid()
     }
 
     /**
@@ -104,9 +114,7 @@ class SecureStorage(context: Context) {
      * CONCEPTO IMPORTANTE: Las sesiones deben tener tiempo límite por seguridad
      */
     private fun isSessionValid(): Boolean {
-        val sessionTimestamp = sharedPreferences.getLong(KEY_SESSION_TIMESTAMP,
-            0L)
-
+        val sessionTimestamp = sharedPreferences.getLong(KEY_SESSION_TIMESTAMP, 0L)
         val currentTime = System.currentTimeMillis()
         val sessionAge = currentTime - sessionTimestamp
 
@@ -133,7 +141,6 @@ class SecureStorage(context: Context) {
             remove(KEY_TOKEN)
             remove(KEY_USER_ID)
             remove(KEY_USER_EMAIL)
-
             remove(KEY_USER_NAME)
             putBoolean(KEY_IS_LOGGED_IN, false)
             remove(KEY_SESSION_TIMESTAMP)

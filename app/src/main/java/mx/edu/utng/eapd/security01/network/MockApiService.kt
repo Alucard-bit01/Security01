@@ -1,3 +1,4 @@
+// MockApiService.kt
 package mx.edu.utng.eapd.security01.network
 
 import kotlinx.coroutines.delay
@@ -7,6 +8,16 @@ import mx.edu.utng.eapd.security01.models.User
 import retrofit2.Response
 import java.util.UUID
 
+/**
+ * Servicio de API simulado para pruebas locales
+ *
+ * EXPLICACIÓN PARA ESTUDIANTES:
+ * Esta clase simula un servidor real sin necesidad de tener uno activo.
+ * Es como practicar fútbol con conos en lugar de jugadores reales.
+ *
+ * USO: Mientras desarrollan, pueden usar esto en lugar de la API real.
+ * Cuando tengan servidor listo, solo cambian a RetrofitClient.
+ */
 object MockApiService {
 
     // Usuarios de prueba

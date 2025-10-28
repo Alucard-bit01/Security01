@@ -1,3 +1,4 @@
+// LoginScreen.kt
 package mx.edu.utng.eapd.security01.ui.screens
 
 import androidx.compose.foundation.Image
@@ -22,7 +23,9 @@ import mx.edu.utng.eapd.security01.ui.components.CustomTextField
 import mx.edu.utng.eapd.security01.ui.components.ErrorDialog
 import mx.edu.utng.eapd.security01.ui.components.LoadingButton
 import mx.edu.utng.eapd.security01.viewmodel.AuthViewModel
-import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+
 
 /**
  * Pantalla de Login con Jetpack Compose
@@ -33,7 +36,7 @@ import androidx.compose.runtime.collectAsState
  * 3. UI (interfaz visual)
  * 4. Efectos secundarios (LaunchedEffect, SideEffect)
  *
- * ANALOGÍA PARA ESTUDIANTES:@param
+ * ANALOGÍA PARA ESTUDIANTES:
  * Imaginen que están montando una obra de teatro:
  * - Estados = Los diálogos que van cambiando
  * - ViewModel = El director que coordina todo
@@ -64,6 +67,8 @@ fun LoginScreen(
     // PASO 2: OBSERVACIÓN DEL VIEWMODEL
     // ============================================
     val authState by viewModel.authState.collectAsState()
+
+
 
     // ============================================
     // PASO 3: EFECTOS SECUNDARIOS
@@ -271,3 +276,4 @@ fun LoginScreen(
         }
     }
 }
+

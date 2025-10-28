@@ -1,5 +1,7 @@
+// CustomTextField.kt
 package mx.edu.utng.eapd.security01.ui.components
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -13,8 +15,18 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.foundation.layout.fillMaxWidth
 
+/**
+ * Campo de texto personalizado y reutilizable
+ *
+ * Explicación:
+ * Este componente es como crear un "molde" para hacer galletas.
+ * Una vez que tenemos el molde (componente), podemos hacer muchas
+ * galletas (campos de texto) con la misma forma pero diferente sabor (contenido).
+ *
+ * Esto se llama REUTILIZACIÓN DE CÓDIGO - uno de los principios más
+ * importantes de la programación.
+ */
 @Composable
 fun CustomTextField(
     value: String,
@@ -38,11 +50,9 @@ fun CustomTextField(
         onValueChange = onValueChange,
         label = { Text(label) },
         modifier = modifier.fillMaxWidth(),
-
         leadingIcon = if (leadingIcon != null) {
             { Icon(imageVector = leadingIcon, contentDescription = null) }
         } else null,
-
         trailingIcon = if (isPassword) {
             {
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
@@ -59,12 +69,10 @@ fun CustomTextField(
                 }
             }
         } else null,
-
         visualTransformation = if (isPassword && !passwordVisible)
             PasswordVisualTransformation()
         else
             VisualTransformation.None,
-
         keyboardOptions = KeyboardOptions(
             keyboardType = keyboardType,
             imeAction = imeAction
@@ -72,17 +80,15 @@ fun CustomTextField(
         keyboardActions = KeyboardActions(
             onAny = { onImeAction() }
         ),
-
         isError = isError,
         supportingText = if (isError && errorMessage != null) {
             { Text(errorMessage, color = MaterialTheme.colorScheme.error) }
         } else null,
-
         enabled = enabled,
         singleLine = true,
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = MaterialTheme.colorScheme.primary,
-            unfocusedBorderColor = MaterialTheme.colorScheme.outline
+            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
         )
     )
 }

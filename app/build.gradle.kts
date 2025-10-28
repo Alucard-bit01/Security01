@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "mx.edu.utng.negv.security01"
+    namespace = "mx.edu.utng.eapd.security01"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "mx.edu.utng.negv.security01"
+        applicationId = "mx.edu.utng.eapd.security01"
         minSdk = 24
         targetSdk = 36
         versionCode = 1

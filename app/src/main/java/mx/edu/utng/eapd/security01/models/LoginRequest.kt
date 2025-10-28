@@ -1,7 +1,10 @@
+// LoginRequest.kt
 package mx.edu.utng.eapd.security01.models
 
-import android.provider.ContactsContract
-
+/**
+ * Datos necesarios para hacer login
+ * Esta información se enviará al servidor
+ */
 data class LoginRequest(
     val email: String,
     val password: String

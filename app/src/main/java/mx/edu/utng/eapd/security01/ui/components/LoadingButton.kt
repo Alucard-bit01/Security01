@@ -1,13 +1,20 @@
+// LoadingButton.kt
 package mx.edu.utng.eapd.security01.ui.components
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
+/**
+ * Botón con indicador de carga
+ *
+ * EXPLICACIÓN: Este botón puede mostrar un "spinner" de carga
+ * mientras procesa algo (como al hacer login).
+ * Es como el botón de un ascensor que se ilumina mientras sube.
+ */
 @Composable
 fun LoadingButton(
     text: String,
@@ -28,7 +35,7 @@ fun LoadingButton(
         )
     ) {
         if (isLoading) {
-            // Spinner de carga con texto
+            // Mostramos el spinner de carga
             Row(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
@@ -42,7 +49,7 @@ fun LoadingButton(
                 Text("Cargando...")
             }
         } else {
-            // Texto normal del botón
+            // Mostramos el texto normal
             Text(
                 text = text,
                 style = MaterialTheme.typography.titleMedium

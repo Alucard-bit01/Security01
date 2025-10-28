@@ -1,3 +1,4 @@
+// ErrorDialog.kt
 package mx.edu.utng.eapd.security01.ui.components
 
 import androidx.compose.material.icons.Icons
@@ -6,6 +7,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 
+/**
+ * Diálogo para mostrar errores
+ *
+ * ANALOGÍA: Es como una ventana emergente que aparece
+ * cuando algo sale mal, mostrando qué pasó.
+ */
 @Composable
 fun ErrorDialog(
     title: String = "Error",
